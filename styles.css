@@ -1,0 +1,227 @@
+/* Responsive modern style for Rock Paper Scissors */
+
+:root {
+  --bg-1: #071026;
+  --bg-2: #08121b;
+  --card: rgba(255, 255, 255, 0.03);
+  --muted: #9fb4c8;
+  --accent: #ffd54a;
+  --accent-2: #00d4ff;
+  --glass: rgba(255, 255, 255, 0.02);
+  --text: #eaf6ff;
+  --success: #34c759;
+  --danger: #ff6b6b;
+  --radius: 20px; /* Enhanced for a sleeker modern look */
+  --max-width: 600px; /* Snugger layout feels less empty */
+}
+
+/* Page Reset & Setup */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0;
+}
+
+button { font: inherit; }
+
+html, body { 
+  height: 100%; 
+  font-family: "Inter", Roboto, Arial, sans-serif; 
+  -webkit-font-smoothing: antialiased; 
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, rgba(0, 212, 255, 0.08), transparent 50%),
+              linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  padding: 20px;
+}
+
+/* Central game card */
+.game {
+  width: 100%;
+  max-width: var(--max-width);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+
+/* Title */
+.title {
+  font-size: clamp(24px, 5vw, 36px);
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(255, 213, 74, 0.2);
+  letter-spacing: 1px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Choice Buttons Container - Changed to a clean 3-column row that scales beautifully */
+.moves-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+  margin: 12px 0;
+}
+
+/* Circular move buttons */
+.movesBtn {
+  aspect-ratio: 1 / 1; /* Keeps them perfectly circular */
+  width: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.movesBtn img {
+  width: 50%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.movesBtn:hover {
+  transform: translateY(-6px) scale(1.04);
+  border-color: var(--accent-2); /* Glow accent on hover */
+  box-shadow: 0 12px 24px rgba(0, 212, 255, 0.15);
+}
+
+.movesBtn:active {
+  transform: scale(0.95);
+}
+
+.movesBtn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+
+/* Dynamic Match Results Screen */
+.css-result {
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 700;
+  min-height: 32px;
+  transition: all 0.3s ease;
+}
+
+.js-moves {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 8px 0;
+}
+
+/* Keeps live game-state outcome icons under control */
+.js-moves img {
+  width: clamp(50px, 12vw, 75px);
+  height: clamp(50px, 12vw, 75px);
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Score Summary block */
+.js-score {
+  font-size: 15px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* Score badge row */
+.score-badges {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Systems Control Container (Wrap your reset/autoplay buttons in this inline wrapper if you haven't) */
+.controls-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Action Control Buttons */
+.resetScorebtn, .autoPlayBtn {
+  flex: 1;
+  max-width: 160px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.1s, border-color 0.2s;
+}
+
+.resetScorebtn:hover, .autoPlayBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.resetScorebtn:active, .autoPlayBtn:active {
+  transform: translateY(0);
+}
+
+/* High contrast primary style option for Reset */
+.resetScorebtn {
+  background: var(--text);
+  color: var(--bg-1);
+  border: none;
+}
+.resetScorebtn:hover {
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+}
+
+/* Dynamic State Classes called by Javascript */
+.css-result.win { color: var(--success); text-shadow: 0 0 20px rgba(52, 199, 89, 0.3); }
+.css-result.lose { color: var(--danger); text-shadow: 0 0 20px rgba(255, 107, 107, 0.3); }
+.css-result.tie { color: var(--accent); text-shadow: 0 0 20px rgba(255, 213, 74, 0.3); }
+
+/* Responsive Media Queries */
+@media (max-width: 400px) {
+  .game { padding: 24px 16px; gap: 18px; }
+  .moves-row { gap: 10px; }
+  .controls-row { flex-direction: column; align-items: center; width: 100%; }
+  .resetScorebtn, .autoPlayBtn { max-width: 100%; width: 100%; }
+}
